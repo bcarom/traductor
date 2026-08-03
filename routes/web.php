@@ -1,7 +1,7 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
+// routes/web.php
+use App\Http\Controllers\TraductorController;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::view('/', 'traductor')->name('home');        // muestra la página
+Route::post('/traducir', [TraductorController::class, 'traducir']);

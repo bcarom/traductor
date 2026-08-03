@@ -34,5 +34,10 @@ return [
             'channel' => env('SLACK_BOT_USER_DEFAULT_CHANNEL'),
         ],
     ],
+    'ollama' => [
+        'key' => env('OLLAMA_API_KEY'),
+        'url' => env('OLLAMA_API_URL', 'https://ollama.com/api/chat'),
+        'model' => env('OLLAMA_MODEL', 'gpt-oss:20b-cloud'),
+    ],
 
 ];
