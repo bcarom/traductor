@@ -13,7 +13,7 @@
             </h1>
             <p class="mt-4 text-lg leading-8 text-slate-600">
                 Si tienes preguntas sobre el traductor o quieres compartir una sugerencia,
-                puedes escribirnos mediante nuestros canales de contacto.
+                puedes no escribirnos mediante nuestros canales de contacto.
             </p>
         </div>
 
@@ -21,17 +21,17 @@
             <dl class="flex flex-col gap-6">
                 <div>
                     <dt class="text-sm font-semibold text-slate-500">Correo electrónico</dt>
-                    <dd class="mt-1 text-lg font-medium text-slate-900">contacto@traductor.test</dd>
+                    <dd class="mt-1 text-lg font-medium text-slate-900">brcarom@dd.cl</dd>
                 </div>
 
                 <div>
                     <dt class="text-sm font-semibold text-slate-500">Horario de atención</dt>
-                    <dd class="mt-1 text-lg font-medium text-slate-900">Lunes a viernes, 9:00 a 18:00</dd>
+                    <dd class="mt-1 text-lg font-medium text-slate-900">No atiendo nunca</dd>
                 </div>
 
                 <div>
                     <dt class="text-sm font-semibold text-slate-500">Tiempo de respuesta</dt>
-                    <dd class="mt-1 text-lg font-medium text-slate-900">Dentro de un día hábil</dd>
+                    <dd class="mt-1 text-lg font-medium text-slate-900">Dentro de un año hábil</dd>
                 </div>
             </dl>
         </div>

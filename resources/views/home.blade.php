@@ -6,16 +6,16 @@
     <section class="grid w-full items-center gap-10 lg:grid-cols-2">
         <div>
             <p class="text-sm font-semibold uppercase tracking-wider text-indigo-600">
-                Traducción asistida por inteligencia artificial
+                Traducción asistida por inteligencia artesanal
             </p>
 
             <h1 class="mt-4 text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
-                Traduce y mejora tus textos en segundos
+                Traduce y mejora tus textos en segundos (dependiendo de la api)
             </h1>
 
             <p class="mt-5 max-w-xl text-lg leading-8 text-slate-600">
                 Crea una cuenta o inicia sesión para comenzar a traducir, mejorar tu escritura
-                y adaptar contenido profesional para LinkedIn.
+                e inclusive, adaptar contenido profesional para LinkedIn.
             </p>
 
             <div class="mt-8 flex flex-col gap-3 sm:flex-row">

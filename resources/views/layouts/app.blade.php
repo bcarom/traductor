@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>@yield('titulo', 'Traductor con IA')</title>
+    <title>@yield('titulo', 'TraductIA')</title>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -13,7 +13,7 @@
         <nav class="mx-auto flex w-full max-w-5xl flex-col gap-4 px-6 py-4 sm:flex-row sm:items-center sm:justify-between"
             aria-label="Navegación principal">
             <a href="{{ route('home') }}" class="text-lg font-bold text-slate-900">
-                Traductor con IA
+                TraductIA
             </a>
 
             <div class="flex flex-wrap items-center gap-2 sm:gap-4">
