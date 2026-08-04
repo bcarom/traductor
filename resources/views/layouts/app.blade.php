@@ -54,8 +54,8 @@
                     href="{{ route('traductor') }}"
                     @class([
                         'rounded-lg px-3 py-2 text-sm transition hover:bg-indigo-50 hover:text-indigo-700',
-                        'bg-indigo-50 font-semibold text-indigo-700' => request()->routeIs('traductor'),
-                        'font-medium text-slate-600' => ! request()->routeIs('traductor'),
+                        'bg-indigo-50 font-semibold text-indigo-700' => request()->routeIs('traductor', 'traducir'),
+                        'font-medium text-slate-600' => ! request()->routeIs('traductor', 'traducir'),
                     ])
                 >
                     Traductor

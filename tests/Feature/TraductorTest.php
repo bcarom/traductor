@@ -6,6 +6,10 @@ use Illuminate\Support\Facades\Http;
 it('muestra el selector de idioma conectado con el botón', function () {
     $this->get('/traductor')
         ->assertSuccessful()
+        ->assertSee('<title>Traductor</title>', false)
+        ->assertSee('aria-label="Navegación principal"', false)
+        ->assertSee('<footer', false)
+        ->assertSee('bg-indigo-50 font-semibold text-indigo-700', false)
         ->assertSee('action="'.route('traducir').'"', false)
         ->assertSee('list="languages"', false)
         ->assertSee('maxlength="5000"', false)
