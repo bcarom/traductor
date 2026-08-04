@@ -29,6 +29,17 @@
                 </a>
 
                 <a
+                    href="{{ route('contacto') }}"
+                    @class([
+                        'rounded-lg px-3 py-2 text-sm transition hover:bg-indigo-50 hover:text-indigo-700',
+                        'bg-indigo-50 font-semibold text-indigo-700' => request()->routeIs('contacto'),
+                        'font-medium text-slate-600' => ! request()->routeIs('contacto'),
+                    ])
+                >
+                    Contacto
+                </a>
+
+                <a
                     href="{{ route('register') }}"
                     @class([
                         'rounded-lg px-3 py-2 text-sm transition hover:bg-indigo-50 hover:text-indigo-700',

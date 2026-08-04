@@ -31,3 +31,13 @@ test('el login simulado continúa hacia el traductor', function () {
         ->assertSee('id="login-password"', false)
         ->assertSee('bg-indigo-50 font-semibold text-indigo-700', false);
 });
+
+test('la página de contacto usa el layout y marca su enlace activo', function () {
+    $this->get(route('contacto'))
+        ->assertSuccessful()
+        ->assertSee('<title>Contacto</title>', false)
+        ->assertSee('href="'.route('contacto').'"', false)
+        ->assertSee('bg-indigo-50 font-semibold text-indigo-700', false)
+        ->assertSee('<footer', false)
+        ->assertSee('contacto@traductor.test');
+});
