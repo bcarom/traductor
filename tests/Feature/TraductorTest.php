@@ -4,7 +4,7 @@ use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
 
 it('muestra el selector de idioma conectado con el botón', function () {
-    $this->get('/')
+    $this->get('/traductor')
         ->assertSuccessful()
         ->assertSee('action="'.route('traducir').'"', false)
         ->assertSee('list="languages"', false)
@@ -17,7 +17,7 @@ it('muestra el selector de idioma conectado con el botón', function () {
 
 it('redirige al formulario cuando se abre directamente la ruta de traducción', function () {
     $this->get('/traducir')
-        ->assertRedirect(route('home'));
+        ->assertRedirect(route('traductor'));
 });
 
 it('traduce al idioma seleccionado', function () {
@@ -107,11 +107,11 @@ it('adapta el texto para LinkedIn sin inventar información', function () {
 });
 
 it('rechaza idiomas que no están disponibles', function () {
-    $this->from('/')
+    $this->from('/traductor')
         ->post('/traducir', [
             'language' => 'Idioma inventado',
             'texto' => 'Hola mundo',
         ])
-        ->assertRedirect('/')
+        ->assertRedirect('/traductor')
         ->assertSessionHasErrors('language');
 });
