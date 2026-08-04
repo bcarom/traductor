@@ -35,6 +35,7 @@
       <option value="Portugués">
       <option value="Alemán">
       <option value="Italiano">
+      <option value="LinkedIn">
     </datalist>
 
     @error('language')
@@ -57,6 +58,8 @@
              transition hover:bg-indigo-700">
       @if (old('language', $language ?? 'Inglés') === 'Español')
         Mejorar escritura
+      @elseif (old('language', $language ?? 'Inglés') === 'LinkedIn')
+        Mejorar para LinkedIn
       @else
         Traducir a {{ old('language', $language ?? 'Inglés') }}
       @endif
@@ -67,7 +70,13 @@
   @isset($traduccion)
     <div class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
       <p class="text-xs font-semibold uppercase tracking-wide text-slate-400">
-        {{ $language === 'Español' ? 'Texto mejorado' : 'Traducción' }}
+        @if ($language === 'LinkedIn')
+          Texto para LinkedIn
+        @elseif ($language === 'Español')
+          Texto mejorado
+        @else
+          Traducción
+        @endif
       </p>
       <p class="mt-2 text-lg text-slate-900">{{ $traduccion }}</p>
     </div>
@@ -84,6 +93,12 @@
 
     if (language === 'Español') {
       translateButton.textContent = 'Mejorar escritura';
+
+      return;
+    }
+
+    if (language === 'LinkedIn') {
+      translateButton.textContent = 'Mejorar para LinkedIn';
 
       return;
     }

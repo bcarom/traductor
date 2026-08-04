@@ -73,6 +73,36 @@ it('mejora la escritura sin traducir cuando se selecciona español', function ()
     });
 });
 
+it('adapta el texto para LinkedIn sin inventar información', function () {
+    Http::preventStrayRequests();
+    Http::fake([
+        '*' => Http::response([
+            'message' => [
+                'role' => 'assistant',
+                'content' => 'Texto profesional adaptado para LinkedIn.',
+            ],
+        ]),
+    ]);
+
+    $this->post('/traducir', [
+        'language' => 'LinkedIn',
+        'texto' => 'Quiero compartir lo que aprendí en mi proyecto.',
+    ])
+        ->assertSuccessful()
+        ->assertSee('Mejorar para LinkedIn')
+        ->assertSee('Texto para LinkedIn')
+        ->assertSee('Texto profesional adaptado para LinkedIn.');
+
+    Http::assertSent(function (Request $request): bool {
+        $prompt = $request->data()['messages'][0]['content'];
+
+        return str_contains($prompt, 'experto en comunicación profesional y redacción de contenido para LinkedIn')
+            && str_contains($prompt, 'Conserva estrictamente el significado, tono e intención originales')
+            && str_contains($prompt, 'No inventes logros, cargos, experiencias, cifras, resultados ni información')
+            && ! str_contains($prompt, 'traductor profesional');
+    });
+});
+
 it('rechaza idiomas que no están disponibles', function () {
     $this->from('/')
         ->post('/traducir', [
