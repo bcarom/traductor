@@ -11,9 +11,36 @@
 <div class="w-full max-w-xl space-y-5">
   <h1 class="text-center text-3xl font-bold text-slate-900">Traductor con IA</h1>
 
-  <form method="POST" action="/traducir"
+  <form method="POST" action="{{ route('traducir') }}"
         class="space-y-4 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
     @csrf
+    <label for="language" class="block text-sm font-medium text-slate-700">Idioma de destino</label>
+    <input
+      id="language"
+      name="language"
+      type="text"
+      list="languages"
+      value="{{ old('language', $language ?? 'Inglés') }}"
+      placeholder="Escribe el idioma de destino..."
+      autocomplete="off"
+      spellcheck="true"
+      class="w-full rounded-xl border border-slate-300 p-3 text-slate-900
+             focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 focus:outline-none"
+    />
+
+    <datalist id="languages">
+      <option value="Español">
+      <option value="Inglés">
+      <option value="Francés">
+      <option value="Portugués">
+      <option value="Alemán">
+      <option value="Italiano">
+    </datalist>
+
+    @error('language')
+      <p class="text-sm text-red-600">{{ $message }}</p>
+    @enderror
+
     <label for="texto" class="block text-sm font-medium text-slate-700">Texto en español</label>
 
     <textarea id="texto" name="texto" rows="4" placeholder="Escribe algo..."
@@ -25,25 +52,48 @@
       <p class="text-sm text-red-600">{{ $message }}</p>
     @enderror
 
-    <button type="submit"
+    <button id="translate-button" type="submit"
       class="w-full rounded-xl bg-indigo-600 px-4 py-2.5 font-medium text-white
              transition hover:bg-indigo-700">
-      Traducir al inglés
+      @if (old('language', $language ?? 'Inglés') === 'Español')
+        Mejorar escritura
+      @else
+        Traducir a {{ old('language', $language ?? 'Inglés') }}
+      @endif
     </button>
+
   </form>
 
   @isset($traduccion)
     <div class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
-      <p class="text-xs font-semibold uppercase tracking-wide text-slate-400">Traducción</p>
+      <p class="text-xs font-semibold uppercase tracking-wide text-slate-400">
+        {{ $language === 'Español' ? 'Texto mejorado' : 'Traducción' }}
+      </p>
       <p class="mt-2 text-lg text-slate-900">{{ $traduccion }}</p>
     </div>
 
-    <script>
-      console.log('Texto original:', @json($texto));
-      console.log('Traducción:', @json($traduccion));
-    </script>
   @endisset
 </div>
+
+<script>
+  const languageInput = document.getElementById('language');
+  const translateButton = document.getElementById('translate-button');
+
+  function updateTranslateButton() {
+    const language = languageInput.value.trim();
+
+    if (language === 'Español') {
+      translateButton.textContent = 'Mejorar escritura';
+
+      return;
+    }
+
+    translateButton.textContent = language ? `Traducir a ${language}` : 'Traducir';
+  }
+
+  languageInput.addEventListener('input', updateTranslateButton);
+  languageInput.addEventListener('change', updateTranslateButton);
+</script>
 
 </body>
 </html>
