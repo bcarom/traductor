@@ -8,6 +8,9 @@ it('muestra el selector de idioma conectado con el botón', function () {
         ->assertSuccessful()
         ->assertSee('action="'.route('traducir').'"', false)
         ->assertSee('list="languages"', false)
+        ->assertSee('maxlength="5000"', false)
+        ->assertSee('id="character-counter"', false)
+        ->assertSee('0 / 5000')
         ->assertSee('id="translate-button"', false)
         ->assertSee('Traducir a Inglés');
 });

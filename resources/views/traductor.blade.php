@@ -44,10 +44,18 @@
 
     <label for="texto" class="block text-sm font-medium text-slate-700">Texto en español</label>
 
-    <textarea id="texto" name="texto" rows="4" placeholder="Escribe algo..."
-      class="w-full rounded-xl border border-slate-300 p-3 text-slate-900
-             focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 focus:outline-none"
-    >{{ old('texto', $texto ?? '') }}</textarea>
+    <div class="relative">
+      <textarea id="texto" name="texto" rows="4" maxlength="5000"
+        aria-describedby="character-counter" placeholder="Escribe algo..."
+        class="w-full rounded-xl border border-slate-300 p-3 pb-9 text-slate-900
+               focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 focus:outline-none"
+      >{{ old('texto', $texto ?? '') }}</textarea>
+
+      <span id="character-counter" aria-live="polite"
+        class="pointer-events-none absolute right-3 bottom-3 text-xs text-slate-500">
+        0 / 5000
+      </span>
+    </div>
 
     @error('texto')
       <p class="text-sm text-red-600">{{ $message }}</p>
@@ -87,6 +95,8 @@
 <script>
   const languageInput = document.getElementById('language');
   const translateButton = document.getElementById('translate-button');
+  const textInput = document.getElementById('texto');
+  const characterCounter = document.getElementById('character-counter');
 
   function updateTranslateButton() {
     const language = languageInput.value.trim();
@@ -106,8 +116,15 @@
     translateButton.textContent = language ? `Traducir a ${language}` : 'Traducir';
   }
 
+  function updateCharacterCounter() {
+    characterCounter.textContent = `${textInput.value.length} / ${textInput.maxLength}`;
+  }
+
   languageInput.addEventListener('input', updateTranslateButton);
   languageInput.addEventListener('change', updateTranslateButton);
+  textInput.addEventListener('input', updateCharacterCounter);
+
+  updateCharacterCounter();
 </script>
 
 </body>
